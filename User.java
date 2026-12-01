@@ -2,10 +2,16 @@
 
 
 public class User {
+    
     private String name;
     private Double weight;
     private Double height;
 
+    User(String name, Double weight, Double height) {
+        this.name = name;
+        this.weight = weight;
+        this.height = height;
+    }
 
     /** 
      * returns the name of the user
