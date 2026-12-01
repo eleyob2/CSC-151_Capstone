@@ -19,7 +19,7 @@ public interface Saveable {
         // Default implementation
     }
 
-    public default void saveExcerciseType(){
+    public default void saveExerciseType(){
         // Default implementation
     }
     
