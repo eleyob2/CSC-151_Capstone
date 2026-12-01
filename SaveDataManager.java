@@ -25,7 +25,7 @@ public class SaveDataManager {
     /**
      * This method recieves an array of Objects, and writes the save data.
      * @param data: This is the array of Objects to be saved. Must be in this order {id, exerciseType, difficulty, date}
-     * where id and difficulty are ints, exerciseType is a String, and date is a GregorianCalendar.
+     * where difficulty is an int, exerciseType and id are Strings, and date is a GregorianCalendar.
      * @author Sami Achnine
      * @version 1.01
      */
