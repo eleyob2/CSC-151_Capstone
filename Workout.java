@@ -32,8 +32,6 @@ public abstract class Workout implements Saveable {
         return this.id;
     }
 
-    
-
     public String getExerciseType() {
         return this.exerciseType;
     }
@@ -63,5 +61,15 @@ public abstract class Workout implements Saveable {
 
     public void setDate(GregorianCalendar date) {
         this.date = date;
+    }
+
+    /*
+     * Workout saveable interface methods implementation.
+    */
+
+    @Override
+    public void save() {
+        Object[] savedObject = new Object[] { id, exerciseType, difficulty, date };
+        SaveDataManager.saveDataReceive(savedObject);
     }
 }

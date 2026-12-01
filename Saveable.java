@@ -1,4 +1,6 @@
 public interface Saveable {
+    void save();
+
     public default void saveID() {
         // Default implementation
     }

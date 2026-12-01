@@ -29,7 +29,7 @@ public class SaveDataManager {
      * @author Sami Achnine
      * @version 1.01
      */
-    public static void saveDataRecieve(Object[] data) {
+    public static void saveDataReceive(Object[] data) {
         try {
             java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("workoutSession.wrkt"));
             output.write("ejrsSaveFile1");
