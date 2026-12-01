@@ -32,6 +32,8 @@ public abstract class Workout implements Saveable {
         return this.id;
     }
 
+    
+
     public String getExerciseType() {
         return this.exerciseType;
     }
@@ -42,6 +44,13 @@ public abstract class Workout implements Saveable {
 
     public GregorianCalendar getDate() {
         return this.date;
+    }
+
+    /**
+     * Do not use unless restoring previous save data.
+     */
+    public void setID(String id) {
+        this.id = id;
     }
 
     public void setExerciseType(String exerciseType) {
