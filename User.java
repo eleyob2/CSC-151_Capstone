@@ -21,8 +21,7 @@ public class User {
     }
     /**
      * sets the name of the user
-     * @param name
-     */
+     * @param name */
     public void setName(String name) {
         this.name = name;
     }
