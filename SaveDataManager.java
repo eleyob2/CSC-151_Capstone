@@ -35,8 +35,8 @@ public class SaveDataManager {
             output.write("ejrsSaveFile1");
             output.newLine();
 
-            for (Object value: data) {
-                output.write(String.valueOf(value));
+            for (int i = 0; i < data.length; i++) {
+                output.write(String.valueOf(data[i]));
                 output.newLine();
             }
 
