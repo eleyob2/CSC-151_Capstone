@@ -6,9 +6,7 @@ our group’s, and only our group’s, work. */
 // Date 12/1/2026
 
 import java.util.GregorianCalendar;
-import java.util.Comparator;
-
-public abstract class CardioWorkout extends Workout implements Comparator<CardioWorkout> {
+public abstract class CardioWorkout extends Workout {
     private int speed;
     private int inclination;
     private int intensity;
@@ -87,19 +85,5 @@ public abstract class CardioWorkout extends Workout implements Comparator<Cardio
      */
     public void setEffort(int effort){
         this.effort = effort;
-    }
-    /**
-     * compares the workout id to the given id
-     * @param id
-     * @return
-     */
-    public boolean compareData(String id){
-        if (id.equals(getID())) {
-            System.out.println("Workout ID: " + getID());
-            return true;
-        } else {
-            System.out.println("No workout found with the given ID.");
-            return false;
-        }
     }
 }

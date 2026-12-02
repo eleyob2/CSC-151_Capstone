@@ -3,7 +3,7 @@ import java.util.Base64;
 import java.security.SecureRandom;
 
 public abstract class Workout implements Saveable {
-    private static String id;
+    private String id;
     private String exerciseType;
     private int difficulty;
     private GregorianCalendar date;
@@ -104,6 +104,15 @@ public abstract class Workout implements Saveable {
      */
     public void setDate(GregorianCalendar date) {
         this.date = date;
+    }
+
+    /**
+     * Checks whether the given ID matches this workout's ID.
+     * @param id The ID to compare
+     * @return true if the IDs match
+     */
+    public boolean compareData(String id) {
+        return id != null && id.equals(getID());
     }
 
     /**    (non-Javadoc)
