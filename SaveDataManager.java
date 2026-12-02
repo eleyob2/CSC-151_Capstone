@@ -29,10 +29,10 @@ public class SaveDataManager {
      * @author Sami Achnine
      * @version 1.01
      */
-    public static void saveDataReceive(Object[] data) {
+    public static void saveDataReceiveWorkout(Object[] data) {
         try {
             java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("workoutSession.wrkt"));
-            output.write("ejrsSaveFile1");
+            output.write("WorkoutSave1.00");
             output.newLine();
 
             for (int i = 0; i < data.length; i++) {
@@ -43,33 +43,60 @@ public class SaveDataManager {
             output.close();
         }
         catch (Exception e) {
-            System.out.println("Error writing save data");
+            System.out.println("Error writing workout save data");
+            e.printStackTrace();
+        }
+    }
+
+    public static void saveDataRecieveUser(Object[] data) {
+        try {
+            java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("userData.wrkt"));
+            output.write("UserSave1.00");
+            output.newLine();
+
+            for (int i = 0; i < data.length; i++) {
+                output.write(String.valueOf(data[i]));
+                output.newLine();
+            }
+
+            output.close();
+        }
+        catch (Exception e) {
+            System.out.println("Error writing user save data");
             e.printStackTrace();
         }
     }
 
     /**
-     * This method reads the save data from the workoutSession file and returns the object array.
-     * @return An array of Objects in this format: {id, exerciseType, difficulty, date}. 
+     * This method reads the save data from the corresponding file and returns the object array.
+     * @return An array of Objects in this format for Workouts: {id, exerciseType, difficulty, date}. 
      * In your own implementation, cast the Objects to their respective actual types.
      * @author Sami Achnine
-     * @version 1.01
+     * @version 1.03
      */
-    public static Object[] readSaveData() {
+    public static Object[] readSaveData(String filename) {
         java.util.ArrayList<Object> data = new java.util.ArrayList<>();
 
-        try {
-            java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader("workoutSession.wrkt"));
+        try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(filename));){
             String header = reader.readLine();
-            if (!header.equals("ejrsSaveFile1")) {
-                throw new java.io.IOException("Save file invalid");
-            }
 
             // add more as the amount of things saved increases
-            data.add(reader.readLine()); // id
-            data.add(reader.readLine()); // exerciseType
-            data.add(reader.readLine()); // difficulty
-            data.add(reader.readLine()); // date
+            if (header.equals("WorkoutSave1.00")) {    
+                data.add(reader.readLine()); // id
+                data.add(reader.readLine()); // exerciseType
+                data.add(reader.readLine()); // difficulty
+                data.add(reader.readLine()); // date
+            }
+            else if (header.equals("UserSave1.00")) {
+                data.add(reader.readLine()); // name
+                data.add(reader.readLine()); // weight
+                data.add(reader.readLine()); // height
+            }
+            else {
+                throw new java.io.IOException("The save data was invalid.");
+            }
+
+            
         }
         catch (Exception e) {
             e.printStackTrace();
