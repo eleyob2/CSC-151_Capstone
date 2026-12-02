@@ -61,4 +61,19 @@ public class StrengthWorkout extends Workout {
     public void setWeight(int weight) {
         this.weight = weight;
     }
+    
+     /**
+     * compares the workout id to the given id
+     * @param id
+     * @return
+     */
+    public boolean compareData(String id) {
+        if (id.equals(getID())) {
+            System.out.println("Workout ID: " + getID());
+            return true;
+        } else {
+            System.out.println("No workout found with the given ID.");
+            return false;
+        }
+    }
 }

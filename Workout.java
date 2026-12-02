@@ -3,7 +3,7 @@ import java.util.Base64;
 import java.security.SecureRandom;
 
 public abstract class Workout implements Saveable {
-    private String id;
+    private static String id;
     private String exerciseType;
     private int difficulty;
     private GregorianCalendar date;
