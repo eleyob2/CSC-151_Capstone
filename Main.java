@@ -1,6 +1,8 @@
 //Main class creates the user object and provides a menu
 import java.util.Scanner;
 import java.io.File;
+import java.awt.Desktop;
+import java.io.IOException;
 
 public class Main {
     private static Scanner input = new Scanner(System.in);
@@ -11,7 +13,15 @@ public class Main {
         // ftue
         if (!saveFile.exists()) {
             System.out.print("Hello there.\nHave you already created an an account? (Y/N)");
-            char option = input.next().charAt(0);
+            char option = Character.toUpperCase(input.next().charAt(0));
+
+            if (option == 'B') {
+                try {
+                    BassProImage();
+                } catch (IOException e) {
+                    System.out.println("no bass pro");
+                }
+            }
             /*String decision = switch(option){
                 'Y' -> 
             }*/
@@ -30,5 +40,15 @@ public class Main {
         System.out.println("Height (In cm): ");
         Double uheight = input.nextDouble();
         //User user = new User(uname, uweight, uheight);
+    }
+
+
+
+
+    public static void BassProImage() throws IOException {
+        File imageFile = new File("OIP.webp");
+        Desktop desktop = Desktop.getDesktop();
+
+        desktop.open(imageFile);
     }
 }
