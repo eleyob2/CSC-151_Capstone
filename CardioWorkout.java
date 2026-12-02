@@ -1,10 +1,31 @@
+/* Our group has only used resources indicated below that are allowable. Any use of AI
+followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. */
+
+// Author: Jose Antonio Lopez Vera Livia
+// Date 12/1/2026
+
 import java.util.GregorianCalendar;
 
+/** Represents a cardio workout with speed, inclination, intensity, and effort. */
+
 public abstract class CardioWorkout extends Workout{
+    
     private int speed;
     private int inclination;
     private int intensity;
     private int effort;
+
+    /**
+     * Creates a strength workout with its exercise and workout details.
+     * @param exerciseType the type of exercise
+     * @param difficulty the difficulty of the workout
+     * @param date the date of the workout
+     * @param speed the speed of the cardio exercise
+     * @param inclination the inclination of the cardio exercise
+     * @param intensity the intensity of the cardio exercise
+     * @param effort the effort of the cardio exercise
+     */
 
     CardioWorkout(String exerciseType, int difficulty, GregorianCalendar date, int speed, int inclination, int intensity, int effort){
         super(exerciseType, difficulty, date);

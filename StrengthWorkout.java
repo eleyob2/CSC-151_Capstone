@@ -1,12 +1,31 @@
+/* Our group has only used resources indicated below that are allowable. Any use of AI
+followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. */
+
+// Author: Rafal Toborek
+// Date 12/1/2026
+
 import java.util.GregorianCalendar;
 
+/**
+ * Represents a workout that tracks repetitions, sets, and weight.
+ */
 public class StrengthWorkout extends Workout {
     
-    int reps;
-    int sets;
-    int weight;
+    int reps; 
+    int sets; 
+    int weight; 
 
-    public StrengthWorkout( String exerciseType, int difficulty, GregorianCalendar date, int reps, int sets, int weight) {
+    /**
+     * Creates a strength workout with its exercise and workout details.
+     * @param exerciseType the type of exercise
+     * @param difficulty the difficulty of the workout
+     * @param date the date of the workout
+     * @param reps the number of repetitions performed
+     * @param sets the number of sets performed
+     * @param weight the weight used for the exercise
+     */
+    public StrengthWorkout(String exerciseType, int difficulty, GregorianCalendar date, int reps, int sets, int weight) {
         super(exerciseType, difficulty, date);
         this.reps = reps;
         this.sets = sets;
