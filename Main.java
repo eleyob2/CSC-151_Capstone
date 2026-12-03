@@ -149,26 +149,27 @@ public class Main {
         System.out.println("This workout's exercise type:\n" + cFDExerciseType);
         System.out.println("This workout's difficulty:\n" + cFDDifficulty);
         System.out.println("The date you did this workout:\n" + cFDDate);
+    }
 
-
-/**
+    /**
      * Changes the weight of the user object
      * @param mainUser The user object to change the weight of
      * @param input The new weight to set the user weight to in Kilograms
      */
-public static void changeUserWeight(User mainUser, double input) {
-        System.out.println("Set weight to weight:");
-        mainUser.setWeight(input);
-}
+    public static void changeUserWeight(User mainUser, double input) {
+            System.out.println("Set weight to weight:");
+            mainUser.setWeight(input);
+    }
 
-/**
+    /**
      * Changes the height of the user object
      * @param mainUser The user object to change the height of
      * @param input The new height to set the user height to in centimeters
      */
-public static void changeUserHeight(User mainUser, double input) {
-    System.out.println("Set height to height:");
-    mainUser.setHeight(input);
+    public static void changeUserHeight(User mainUser, double input) {
+        System.out.println("Set height to height:");
+        mainUser.setHeight(input);
+    }
     public static void quitwrkt() {
         System.out.println("Goodbye!");
     }
