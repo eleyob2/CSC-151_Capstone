@@ -65,17 +65,21 @@ public class Main {
     public static User newUser(){
         System.out.println("Please fill in the following sections.\nName: ");
         String uname = input.next();
+        
         System.out.println("Weight: ");
-        Double uweight = input.nextDouble();
+        double uweight = input.nextDouble();
+        
         System.out.println("Height (In cm): ");
-        Double uheight = input.nextDouble();
+        double uheight = input.nextDouble();
+        
         return new User(uname, uweight, uheight);
     }
 
     public static User getUser(){
-        String uname = SaveDataManager.readSaveData("UserSave1.00")[0].toString();
-        int uheight = (int)SaveDataManager.readSaveData("UserSave1.00")[1];
-        int uweight = (int)SaveDataManager.readSaveData("UserSave1.00")[2];
+        Object[] saveData = SaveDataManager.readSaveData("workoutSession.wrkt");
+        String uname = saveData[0].toString();
+        double uheight = (double)saveData[1];
+        double uweight = (double)saveData[2];
         return new User(uname, uweight, uheight);
     }
 
