@@ -50,13 +50,29 @@ public class Main {
                 viewStats();
             }
             case 3 -> {
-                System.out.println("DEBUG: Change weight or height");
+                    System.out.println("Would you like to change weight(1) or height(2)?");
+                    int userOption = input.nextInt(); // user choice for changing weight or height
+                switch (userOption) {
+                    case 1 -> { 
+                        changeUserWeight(mainUser, input.nextDouble()); // user input for new weight
+                     }
+                    case 2 -> { 
+                        changeUserHeight(mainUser, input.nextDouble()); // user input for new height
+                    }
+                    default -> {
+                        System.out.println("Invalid option. Please select 1 for weight or 2 for height.");
+                    }
+                }
             }
             case 4 -> {
                 System.out.println("DEBUG: Quit");
+                quitwrkt();
+                break;
             }
             case 99 -> {
                 System.out.println("DEBUG: Delete save data");
+                deleteSaveData();
+                break;
             }
         }
         
@@ -134,5 +150,39 @@ public class Main {
         System.out.println("This workout's difficulty:\n" + cFDDifficulty);
         System.out.println("The date you did this workout:\n" + cFDDate);
 
+
+/**
+     * Changes the weight of the user object
+     * @param mainUser The user object to change the weight of
+     * @param input The new weight to set the user weight to in Kilograms
+     */
+public static void changeUserWeight(User mainUser, double input) {
+        System.out.println("Set weight to weight:");
+        mainUser.setWeight(input);
+}
+
+/**
+     * Changes the height of the user object
+     * @param mainUser The user object to change the height of
+     * @param input The new height to set the user height to in centimeters
+     */
+public static void changeUserHeight(User mainUser, double input) {
+    System.out.println("Set height to height:");
+    mainUser.setHeight(input);
+    public static void quitwrkt() {
+        System.out.println("Goodbye!");
+    }
+
+    public static void deleteSaveData() {
+        File saveFile = new File("workoutSession.wrkt");
+        if (saveFile.exists()) {
+            if (saveFile.delete()) {
+                System.out.println("Save data deleted successfully.");
+            } else {
+                System.out.println("Failed to delete save data.");
+            }
+        } else {
+            System.out.println("No save data found to delete.");
+        }
     }
 }
