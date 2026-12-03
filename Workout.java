@@ -122,6 +122,6 @@ public abstract class Workout implements Saveable {
     @Override
     public void save() {
         Object[] savedObject = new Object[] { id, exerciseType, difficulty, date };
-        SaveDataManager.saveDataReceive(savedObject);
+        SaveDataManager.saveDataReceiveWorkout(savedObject);
     }
 }
