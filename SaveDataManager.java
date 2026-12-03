@@ -29,9 +29,9 @@ public class SaveDataManager {
      * @author Sami Achnine
      * @version 1.01
      */
-    public static void saveDataReceiveWorkout(Object[] data) {
+    public static void saveDataReceiveWorkout(Object[] data, String wrktId) {
         try {
-            java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("workoutSession.wrkt"));
+            java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("workoutSession" + wrktId + ".wrkt"));
             output.write("WorkoutSave1.00");
             output.newLine();
 

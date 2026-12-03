@@ -22,7 +22,6 @@ public class Main {
             switch(option){
                 case 1 -> {
                     mainUser = newUser();
-                    mainUser.save();
                 } 
                 case 2 -> mainUser = getUser();
                 default -> {
@@ -76,11 +75,13 @@ public class Main {
     }
 
     public static User getUser(){
-        Object[] saveData = SaveDataManager.readSaveData("workoutSession.wrkt");
+        Object[] saveData = SaveDataManager.readSaveData("userData.wrkt");
         String uname = saveData[0].toString();
         double uheight = (double)saveData[1];
         double uweight = (double)saveData[2];
-        return new User(uname, uweight, uheight);
+        User newUser = new User(uname, uweight, uheight);
+        newUser.save();
+        return newUser;
     }
 
 
