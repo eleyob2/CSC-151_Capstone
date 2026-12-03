@@ -9,6 +9,7 @@ public class Main {
     public static void main(String[] args) {
         
         File saveFile = new File("workoutSession.wrkt");
+        User mainUser = new User("null", 0, 0);
         
         // ftue
         if (!saveFile.exists()) {
@@ -19,8 +20,11 @@ public class Main {
             System.out.println("Press 1 to create an account or 2 to log in.");
             int option = input.nextInt();
             switch(option){
-                case 1 -> newUser();
-                case 2 -> getUser();
+                case 1 -> {
+                    mainUser = newUser();
+                    mainUser.save();
+                } 
+                case 2 -> mainUser = getUser();
                 default -> {
                     try {
                         BassProImage();
@@ -28,6 +32,30 @@ public class Main {
                         System.out.println("no bass pro");
                     }
                 }
+            }
+        }
+
+        System.out.println("Welcome to the workout tracker!");
+        System.out.println("What's the plan for today " + mainUser.getName() + "?");
+        
+        System.out.print("Select an option 1-4:\n1: Log workout\n2: View stats\n3: Change your weight or height\n4: Save & quit");
+        int option = input.nextInt();
+
+        switch (option) {
+            case 1 -> {
+                System.out.println("DEBUG: Log new workout flow");
+            }
+            case 2 -> {
+                System.out.println("DEBUG: View stats");
+            }
+            case 3 -> {
+                System.out.println("DEBUG: Change weight or height");
+            }
+            case 4 -> {
+                System.out.println("DEBUG: Quit");
+            }
+            case 99 -> {
+                System.out.println("DEBUG: Delete save data");
             }
         }
         
