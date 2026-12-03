@@ -52,9 +52,13 @@ public class Main {
             }
             case 4 -> {
                 System.out.println("DEBUG: Quit");
+                quitwrkt();
+                break;
             }
             case 99 -> {
                 System.out.println("DEBUG: Delete save data");
+                deleteSaveData();
+                break;
             }
         }
         
@@ -90,5 +94,22 @@ public class Main {
         Desktop desktop = Desktop.getDesktop();
 
         desktop.open(imageFile);
+    }
+
+    public static void quitwrkt() {
+        System.out.println("Goodbye!");
+    }
+
+    public static void deleteSaveData() {
+        File saveFile = new File("workoutSession.wrkt");
+        if (saveFile.exists()) {
+            if (saveFile.delete()) {
+                System.out.println("Save data deleted successfully.");
+            } else {
+                System.out.println("Failed to delete save data.");
+            }
+        } else {
+            System.out.println("No save data found to delete.");
+        }
     }
 }
