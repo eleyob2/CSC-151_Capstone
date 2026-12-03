@@ -71,7 +71,9 @@ public class Main {
         System.out.println("Height (In cm): ");
         double uheight = input.nextDouble();
         
-        return new User(uname, uweight, uheight);
+        User newUser = new User(uname, uweight, uheight);
+        newUser.save();
+        return newUser;
     }
 
     public static User getUser(){
@@ -79,9 +81,7 @@ public class Main {
         String uname = saveData[0].toString();
         double uheight = (double)saveData[1];
         double uweight = (double)saveData[2];
-        User newUser = new User(uname, uweight, uheight);
-        newUser.save();
-        return newUser;
+        return new User(uname, uweight, uheight);
     }
 
 
