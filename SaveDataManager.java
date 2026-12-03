@@ -75,7 +75,7 @@ public class SaveDataManager {
      * @version 1.03
      */
     public static Object[] readSaveData(String filename) {
-        java.util.ArrayList<Object> data = new java.util.ArrayList<>();
+        ArrayList<Object> data = new ArrayList<>();
 
         try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(filename));){
             String header = reader.readLine();

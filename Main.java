@@ -46,7 +46,6 @@ public class Main {
                 System.out.println("DEBUG: Log new workout flow");
             }
             case 2 -> {
-                System.out.println("DEBUG: View stats");
                 viewStats();
             }
             case 3 -> {
@@ -65,12 +64,10 @@ public class Main {
                 }
             }
             case 4 -> {
-                System.out.println("DEBUG: Quit");
-                quitwrkt();
+                quitwrkt(mainUser);
                 break;
             }
             case 99 -> {
-                System.out.println("DEBUG: Delete save data");
                 deleteSaveData();
                 break;
             }
@@ -170,12 +167,14 @@ public class Main {
         System.out.println("Set height to height:");
         mainUser.setHeight(input);
     }
-    public static void quitwrkt() {
+
+    public static void quitwrkt(User mainUser) {
+        mainUser.save();
         System.out.println("Goodbye!");
     }
 
     public static void deleteSaveData() {
-        File saveFile = new File("workoutSession.wrkt");
+        File saveFile = new File("userData.wrkt");
         if (saveFile.exists()) {
             if (saveFile.delete()) {
                 System.out.println("Save data deleted successfully.");
