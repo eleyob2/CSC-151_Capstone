@@ -3,6 +3,7 @@ import java.util.Scanner;
 import java.io.File;
 import java.awt.Desktop;
 import java.io.IOException;
+import java.util.GregorianCalendar;
 
 public class Main {
     private static Scanner input = new Scanner(System.in);
@@ -46,6 +47,7 @@ public class Main {
             }
             case 2 -> {
                 System.out.println("DEBUG: View stats");
+                viewStats();
             }
             case 3 -> {
                     System.out.println("Would you like to change weight(1) or height(2)?");
@@ -107,6 +109,46 @@ public class Main {
 
         desktop.open(imageFile);
     }
+
+    public static void viewStats() {
+        File dir = new File("."); // current working directory
+
+        File[] matches = dir.listFiles(f -> f.isFile() && f.getName().startsWith("workoutSession"));
+        // array of files where, for each file in the directory which is a file and whose name starts with the string "workoutSession" 
+        if (matches == null) {
+            System.out.println("No workouts were found to read from");
+            return;
+        }
+
+        System.out.println("Please select a workout.");
+        for (int i = 0; i < matches.length; i++) {
+            System.out.println((i + 1) + ") " + matches[i].getName());
+            System.out.println("Workout from: ");
+            Object[] thisWorkout = SaveDataManager.readSaveData(matches[i].getName());
+            GregorianCalendar thisWorkoutDate = (GregorianCalendar)thisWorkout[3];
+            System.out.print(thisWorkoutDate);
+        }
+        
+        int option = input.nextInt();
+        if (option < 1 || option > matches.length) {
+            System.out.println("A workout with that index doesn't exist");
+        }
+
+        String chosenFile = matches[option - 1].getName();
+        Object[] chosenFileData = SaveDataManager.readSaveData(chosenFile);
+        
+        System.out.println("\n");
+        System.out.println("This workout's stats:");
+        
+        String cFDId = chosenFileData[0].toString();
+        String cFDExerciseType = chosenFileData[1].toString();
+        int cFDDifficulty = (int)chosenFileData[2];
+        GregorianCalendar cFDDate = (GregorianCalendar)chosenFileData[3];
+
+        System.out.println("This workout's ID:\n" + cFDId);
+        System.out.println("This workout's exercise type:\n" + cFDExerciseType);
+        System.out.println("This workout's difficulty:\n" + cFDDifficulty);
+        System.out.println("The date you did this workout:\n" + cFDDate);
 
 
 /**
