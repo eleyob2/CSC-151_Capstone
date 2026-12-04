@@ -1,9 +1,8 @@
+/**
+ * Represents an object that can write its data through {@link SaveDataManager}.
+ * @author AI
+ */
 public interface Saveable {
-    /**
-     * The Save method should take information about this object and then send the relevant information 
-     * as an array of Objects to SaveDataManager.
-     */
+    /** Saves the object's current data to the application's local save files. */
     void save();
-
 }
-
