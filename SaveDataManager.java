@@ -23,9 +23,8 @@ public class SaveDataManager {
     }
 
     /**
-     * This method recieves an array of Objects, and writes the save data.
-     * @param data: This is the array of Objects to be saved. Must be in this order {id, exerciseType, difficulty, date}
-     * where difficulty is an int, exerciseType and id are Strings, and date is a GregorianCalendar.
+     * This method recieves an array of Objects, and writes the save data. This is the array of Objects to be saved. Must be in this order {id, exerciseType, difficulty, date} where difficulty is an int, exerciseType and id are Strings, and date is a GregorianCalendar.
+     * @param data
      * @author Sami Achnine
      * @version 1.01
      */
@@ -48,6 +47,12 @@ public class SaveDataManager {
         }
     }
 
+    /**
+     * This method recieves an array of Obejcts, and writes the save data. In order to be read correctly after save, the array of objects must be in this order {name, weight, height} where name is a String and weight/height are both doubles.
+     * @param data
+     * @author Sami Achnine
+     * @version 1.01
+     */
     public static void saveDataRecieveUser(Object[] data) {
         try {
             java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("userData.wrkt"));

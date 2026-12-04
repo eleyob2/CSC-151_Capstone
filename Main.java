@@ -76,6 +76,12 @@ public class Main {
 
     }
 
+    /**
+     * This method creates a new user object with the user specified parameters, saves it, and returns it.
+     * @return User newUser.
+     * @author Jose Lopez, Sami Achnine
+     * @version 1.10
+     */
     public static User newUser(){
         System.out.println("Please fill in the following sections.\nName: ");
         String uname = input.next();
@@ -91,6 +97,12 @@ public class Main {
         return newUser;
     }
 
+    /**
+     * This method gets the user from the userData.wrkt file and returns a new user with the info from there.
+     * @return new User object
+     * @author Jose Lopez
+     * @version 1.00
+     */
     public static User getUser(){
         Object[] saveData = SaveDataManager.readSaveData("userData.wrkt");
         String uname = saveData[0].toString();
@@ -99,7 +111,11 @@ public class Main {
         return new User(uname, uweight, uheight);
     }
 
-
+    /**
+     * Opens the bass pro shop pyramid image in your default image viewer (stored at OIP.webp)
+     * @throws IOException
+     * @author Rafal Toborek
+     */
     public static void BassProImage() throws IOException {
         File imageFile = new File("OIP.webp");
         Desktop desktop = Desktop.getDesktop();
@@ -107,11 +123,19 @@ public class Main {
         desktop.open(imageFile);
     }
 
+    
+    /**
+     * This method allows the user to view the stats of one of their saved workouts.
+     * @author Sami Achnine, Claude assistance
+     * @version 1.00
+     */
     public static void viewStats() {
         File dir = new File("."); // current working directory
 
         File[] matches = dir.listFiles(f -> f.isFile() && f.getName().startsWith("workoutSession"));
         // array of files where, for each file in the directory which is a file and whose name starts with the string "workoutSession" 
+        // above lines (119 & 121) were made by Claude
+
         if (matches == null) {
             System.out.println("No workouts were found to read from");
             return;
@@ -134,9 +158,10 @@ public class Main {
         String chosenFile = matches[option - 1].getName();
         Object[] chosenFileData = SaveDataManager.readSaveData(chosenFile);
         
-        System.out.println("\n");
+        System.out.print("\n");
         System.out.println("This workout's stats:");
         
+        // cFD -> chosenFileData
         String cFDId = chosenFileData[0].toString();
         String cFDExerciseType = chosenFileData[1].toString();
         int cFDDifficulty = (int)chosenFileData[2];
@@ -152,6 +177,7 @@ public class Main {
      * Changes the weight of the user object
      * @param mainUser The user object to change the weight of
      * @param input The new weight to set the user weight to in Kilograms
+     * @author Rafal Toborek
      */
     public static void changeUserWeight(User mainUser, double input) {
             System.out.println("Set weight to weight:");
@@ -162,17 +188,30 @@ public class Main {
      * Changes the height of the user object
      * @param mainUser The user object to change the height of
      * @param input The new height to set the user height to in centimeters
+     * @author Rafal Toborek
      */
     public static void changeUserHeight(User mainUser, double input) {
         System.out.println("Set height to height:");
         mainUser.setHeight(input);
     }
 
+    /**
+     * This method takes the user, saves their data, and quits the program with exit code 0 (success).
+     * @param mainUser
+     * @author Elnatan Teaghes, Sami Achnine
+     * @version 1.20
+     */
     public static void quitwrkt(User mainUser) {
         mainUser.save();
         System.out.println("Goodbye!");
+        System.exit(0);
     }
 
+    /**
+     * This method deletes all saved user data.
+     * @author Elnatan Teaghes
+     * @version 1.00
+     */
     public static void deleteSaveData() {
         File saveFile = new File("userData.wrkt");
         if (saveFile.exists()) {
