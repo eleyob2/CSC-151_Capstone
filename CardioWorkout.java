@@ -7,6 +7,10 @@ our group’s, and only our group’s, work. */
 
 import java.util.GregorianCalendar;
 public abstract class CardioWorkout extends Workout {
+    private String id;
+    private String exerciseType;
+    private int difficulty;
+    private GregorianCalendar date;
     private int speed;
     private int inclination;
     private int intensity;
@@ -85,5 +89,15 @@ public abstract class CardioWorkout extends Workout {
      */
     public void setEffort(int effort){
         this.effort = effort;
+    }
+
+    /**    (non-Javadoc)
+     * CardioWorkout save interface implementation
+     * @see Workout#save()
+     */
+    @Override
+    public void save() {
+        Object[] savedObject = new Object[] { id, exerciseType, difficulty, date, "Cardio", speed, inclination, intensity, effort };
+        SaveDataManager.saveDataReceiveWorkout(savedObject, this.id);
     }
 }
