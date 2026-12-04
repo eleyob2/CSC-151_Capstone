@@ -6,7 +6,7 @@ our group’s, and only our group’s, work. */
 // Date 12/1/2026
 
 import java.util.GregorianCalendar;
-public abstract class CardioWorkout extends Workout {
+public class CardioWorkout extends Workout {
     private String id;
     private String exerciseType;
     private int difficulty;
@@ -27,7 +27,7 @@ public abstract class CardioWorkout extends Workout {
      * @param effort the effort of the cardio exercise
      */
 
-    CardioWorkout(String exerciseType, int difficulty, GregorianCalendar date, int speed, int inclination, int intensity, int effort){
+    public CardioWorkout(String exerciseType, int difficulty, GregorianCalendar date, int speed, int inclination, int intensity, int effort){
         super(exerciseType, difficulty, date);
         this.speed = speed;
         this.inclination = inclination;
