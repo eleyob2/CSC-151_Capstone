@@ -1,6 +1,7 @@
-//Main class creates the user object and provides a menu
-import java.util.GregorianCalendar;
-import java.util.InputMismatchException;
+/* Our group has only used resources indicated below that are allowable. Any use of AI
+followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. */
+
 import java.util.Scanner;
 import java.io.File;
 import java.awt.Desktop;
@@ -8,6 +9,8 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.GregorianCalendar;
+import java.util.InputMismatchException;
 
 public class Main {
     private static Scanner input = new Scanner(System.in);
@@ -51,22 +54,42 @@ public class Main {
                 logWorkoutFlow();
             }
             case 2 -> {
-                System.out.println("DEBUG: View stats");
+                viewStats();
             }
             case 3 -> {
-                System.out.println("DEBUG: Change weight or height");
+                    System.out.println("Would you like to change weight(1) or height(2)?");
+                    int userOption = input.nextInt(); // user choice for changing weight or height
+                switch (userOption) {
+                    case 1 -> { 
+                        changeUserWeight(mainUser, input.nextDouble()); // user input for new weight
+                     }
+                    case 2 -> { 
+                        changeUserHeight(mainUser, input.nextDouble()); // user input for new height
+                    }
+                    default -> {
+                        System.out.println("Invalid option. Please select 1 for weight or 2 for height.");
+                    }
+                }
             }
             case 4 -> {
-                System.out.println("DEBUG: Quit");
+                quitwrkt(mainUser);
+                break;
             }
             case 99 -> {
-                System.out.println("DEBUG: Delete save data");
+                deleteSaveData();
+                break;
             }
         }
         
 
     }
 
+    /**
+     * This method creates a new user object with the user specified parameters, saves it, and returns it.
+     * @return User newUser.
+     * @author Jose Lopez, Sami Achnine
+     * @version 1.10
+     */
     public static User newUser(){
         System.out.println("Please fill in the following sections.\nName: ");
         String uname = input.next();
@@ -82,6 +105,12 @@ public class Main {
         return newUser;
     }
 
+    /**
+     * This method gets the user from the userData.wrkt file and returns a new user with the info from there.
+     * @return new User object
+     * @author Jose Lopez
+     * @version 1.00
+     */
     public static User getUser(){
         Object[] saveData = SaveDataManager.readSaveData("userData.wrkt");
         String uname = saveData[0].toString();
@@ -90,19 +119,24 @@ public class Main {
         return new User(uname, uweight, uheight);
     }
 
-
+    /**
+     * Opens the bass pro shop pyramid image in your default image viewer (stored at OIP.webp)
+     * @throws IOException
+     * @author Rafal Toborek
+     */
     public static void BassProImage() throws IOException {
         File imageFile = new File("OIP.webp");
         Desktop desktop = Desktop.getDesktop();
 
         desktop.open(imageFile);
     }
+  
     /**
      * Asks the user for the attributes needed for the abstract workout class and then asks the user for either cardio or strength input.
-     *  @author Jose Lopez, gemini
+     *  @author Jose Lopez, Gemini
      *  @version 1.00
     */
-    public static void logWorkoutFlow(){
+    public static void logWorkoutFlow() {
         int optionwrkt = 0;
         boolean check = false;
         while(check == false){
@@ -125,6 +159,7 @@ public class Main {
         int rank = input.nextInt();
         System.out.println("What was the specific date? Ex: Dec 3 2026");
         String indate = input.nextLine();
+      
         // Gemini helped me with greg
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM d yyyy");
         LocalDate date = LocalDate.parse(indate, formatter);
@@ -133,7 +168,8 @@ public class Main {
         date.getMonthValue() -1,
         date.getDayOfMonth()
         );
-        // gemini finished gregdate
+      
+        // Gemini finished gregdate
         if(optionwrkt == 1) {
             System.out.println("Please enter your speed in meters per second as an integer. Ex: 5 would translate to 5 m/s");
             int uspeed = input.nextInt();
@@ -154,6 +190,106 @@ public class Main {
             int uweight = input.nextInt();
             StrengthWorkout workout = new StrengthWorkout(extype, rank, gregdate, ureps, usets, uweight);
             workout.save();
+
+    
+    /**
+     * This method allows the user to view the stats of one of their saved workouts.
+     * @author Sami Achnine, Claude
+     * @version 1.00
+     */
+    public static void viewStats() {
+        File dir = new File("."); // current working directory
+
+        File[] matches = dir.listFiles(f -> f.isFile() && f.getName().startsWith("workoutSession"));
+        // array of files where, for each file in the directory which is a file and whose name starts with the string "workoutSession" 
+        // above lines (119 & 121) were made by Claude
+
+        if (matches == null) {
+            System.out.println("No workouts were found to read from");
+            return;
+        }
+
+        System.out.println("Please select a workout.");
+        for (int i = 0; i < matches.length; i++) {
+            System.out.println((i + 1) + ") " + matches[i].getName());
+            System.out.println("Workout from: ");
+            Object[] thisWorkout = SaveDataManager.readSaveData(matches[i].getName());
+            GregorianCalendar thisWorkoutDate = (GregorianCalendar)thisWorkout[3];
+            System.out.print(thisWorkoutDate);
+        }
+        
+        int option = input.nextInt();
+        if (option < 1 || option > matches.length) {
+            System.out.println("A workout with that index doesn't exist");
+        }
+
+        String chosenFile = matches[option - 1].getName();
+        Object[] chosenFileData = SaveDataManager.readSaveData(chosenFile);
+        
+        System.out.print("\n");
+        System.out.println("This workout's stats:");
+        
+        // cFD -> chosenFileData
+        String cFDId = chosenFileData[0].toString();
+        String cFDExerciseType = chosenFileData[1].toString();
+        int cFDDifficulty = (int)chosenFileData[2];
+        GregorianCalendar cFDDate = (GregorianCalendar)chosenFileData[3];
+
+        System.out.println("This workout's ID:\n" + cFDId);
+        System.out.println("This workout's exercise type:\n" + cFDExerciseType);
+        System.out.println("This workout's difficulty:\n" + cFDDifficulty);
+        System.out.println("The date you did this workout:\n" + cFDDate);
+    }
+
+    /**
+     * Changes the weight of the user object
+     * @param mainUser The user object to change the weight of
+     * @param input The new weight to set the user weight to in Kilograms
+     * @author Rafal Toborek
+     */
+    public static void changeUserWeight(User mainUser, double input) {
+            System.out.println("Set weight to weight:");
+            mainUser.setWeight(input);
+    }
+
+    /**
+     * Changes the height of the user object
+     * @param mainUser The user object to change the height of
+     * @param input The new height to set the user height to in centimeters
+     * @author Rafal Toborek
+     */
+    public static void changeUserHeight(User mainUser, double input) {
+        System.out.println("Set height to height:");
+        mainUser.setHeight(input);
+    }
+
+    /**
+     * This method takes the user, saves their data, and quits the program with exit code 0 (success).
+     * @param mainUser
+     * @author Elnatan Teaghes, Sami Achnine
+     * @version 1.20
+     */
+    public static void quitwrkt(User mainUser) {
+        mainUser.save();
+        System.out.println("Goodbye!");
+        System.exit(0);
+    }
+
+    /**
+     * This method deletes all saved user data.
+     * @author Elnatan Teaghes
+     * @version 1.00
+     */
+    public static void deleteSaveData() {
+        File saveFile = new File("userData.wrkt");
+        if (saveFile.exists()) {
+            if (saveFile.delete()) {
+                System.out.println("Save data deleted successfully.");
+            } else {
+                System.out.println("Failed to delete save data.");
+            }
+        } else {
+            System.out.println("No save data found to delete.");
         }
     }
 }
