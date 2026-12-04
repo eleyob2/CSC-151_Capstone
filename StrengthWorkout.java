@@ -11,10 +11,13 @@ import java.util.GregorianCalendar;
  * Represents a workout that tracks repetitions, sets, and weight.
  */
 public class StrengthWorkout extends Workout {
-    
-    int reps; 
-    int sets; 
-    int weight; 
+    private String id;
+    private String exerciseType;
+    private int difficulty;
+    private GregorianCalendar date;
+    private int reps; 
+    private int sets; 
+    private int weight; 
 
     /**
      * Creates a strength workout with its exercise and workout details.
@@ -79,5 +82,15 @@ public class StrengthWorkout extends Workout {
      */
     public void setWeight(int weight) {
         this.weight = weight;
+    }
+
+    /**    (non-Javadoc)
+     * StrengthWorkout save interface implementation
+     * @see Workout#save()
+     */
+    @Override
+    public void save() {
+        Object[] savedObject = new Object[] { id, exerciseType, difficulty, date, "Strength", reps, sets, weight };
+        SaveDataManager.saveDataReceiveWorkout(savedObject, this.id);
     }
 }
