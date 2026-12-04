@@ -15,7 +15,7 @@ import java.util.ArrayList;
  * @author AI
  */
 public class SaveDataManager {
-    private static final String WORKOUT_HEADER = "WorkoutSave1.00";
+    private static final String WORKOUT_HEADER = "WorkoutSave1.01";
     private static final String USER_HEADER = "UserSave1.00";
 
     /**
@@ -40,9 +40,8 @@ public class SaveDataManager {
      * @version 1.01
      */
     public static void saveDataReceiveWorkout(Object[] data, String wrktId) {
-        try {
-            java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("workoutSession" + wrktId + ".wrkt"));
-            output.write("WorkoutSave1.01");
+        try (BufferedWriter output = new BufferedWriter(new FileWriter("workoutSession" + wrktId + ".wrkt"))) {
+            output.write(WORKOUT_HEADER);
             output.newLine();
             for (Object value : data) {
                 output.write(String.valueOf(value));
