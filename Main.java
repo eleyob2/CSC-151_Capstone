@@ -189,7 +189,9 @@ public class Main {
             System.out.println("Enter the weight.");
             int uweight = input.nextInt();
             StrengthWorkout workout = new StrengthWorkout(extype, rank, gregdate, ureps, usets, uweight);
-            workout.save();
+            workout.save(); 
+        }
+    }
 
     
     /**
