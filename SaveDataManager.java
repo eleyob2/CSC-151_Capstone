@@ -1,3 +1,7 @@
+
+/* Our group has only used resources indicated below that are allowable. Any use of AI
+followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. */
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -30,16 +34,15 @@ public class SaveDataManager {
     }
 
     /**
-     * Writes one workout record to its own file.
-     * The first four data values remain ID, exercise, difficulty, and date for compatibility;
-     * optional type and subtype values follow them.
-     * @param data fields to write in order
-     * @param workoutId identifier used in the workout filename
+     * This method recieves an array of Objects, and writes the save data. This is the array of Objects to be saved. Must be in this order {id, exerciseType, difficulty, date} where difficulty is an int, exerciseType and id are Strings, and date is a GregorianCalendar.
+     * @param data
+     * @author Sami Achnine
+     * @version 1.01
      */
-    public static void saveDataReceiveWorkout(Object[] data, String workoutId) {
-        File saveFile = new File("workoutSession" + workoutId + ".wrkt");
-        try (BufferedWriter output = new BufferedWriter(new FileWriter(saveFile))) {
-            output.write(WORKOUT_HEADER);
+    public static void saveDataReceiveWorkout(Object[] data, String wrktId) {
+        try {
+            java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("workoutSession" + wrktId + ".wrkt"));
+            output.write("WorkoutSave1.01");
             output.newLine();
             for (Object value : data) {
                 output.write(String.valueOf(value));
@@ -52,7 +55,10 @@ public class SaveDataManager {
 
     /**
      * Writes a user's name, weight, and height to the user save file.
+     * This method recieves an array of Obejcts, and writes the save data. In order to be read correctly after save, the array of objects must be in this order {name, weight, height} where name is a String and weight/height are both doubles.
      * @param data values in name, weight, height order
+     * @author Sami Achnine
+     * @version 1.01
      */
     public static void saveDataRecieveUser(Object[] data) {
         try (BufferedWriter output = new BufferedWriter(new FileWriter("userData.wrkt"))) {

@@ -9,9 +9,13 @@ import java.util.GregorianCalendar;
  * @author Rafal Toborek
  */
 public class StrengthWorkout extends Workout {
-    private int reps;
-    private int sets;
-    private int weight;
+    private String id;
+    private String exerciseType;
+    private int difficulty;
+    private GregorianCalendar date;
+    private int reps; 
+    private int sets; 
+    private int weight; 
 
     /**
      * Creates a strength workout with its exercise measurements.
@@ -51,5 +55,15 @@ public class StrengthWorkout extends Workout {
     @Override
     protected Object[] getWorkoutDetails() {
         return new Object[] { reps, sets, weight };
+    }
+
+    /**    (non-Javadoc)
+     * StrengthWorkout save interface implementation
+     * @see Workout#save()
+     */
+    @Override
+    public void save() {
+        Object[] savedObject = new Object[] { id, exerciseType, difficulty, date, "Strength", reps, sets, weight };
+        SaveDataManager.saveDataReceiveWorkout(savedObject, this.id);
     }
 }

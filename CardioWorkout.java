@@ -12,6 +12,10 @@ import java.util.GregorianCalendar;
  * @author AI
  */
 public class CardioWorkout extends Workout {
+    private String id;
+    private String exerciseType;
+    private int difficulty;
+    private GregorianCalendar date;
     private int speed;
     private int inclination;
     private int intensity;
@@ -27,8 +31,8 @@ public class CardioWorkout extends Workout {
      * @param intensity intensity value from 1 to 5
      * @param effort perceived effort value from 1 to 5
      */
-    public CardioWorkout(String exerciseType, int difficulty, GregorianCalendar date,
-                         int speed, int inclination, int intensity, int effort) {
+
+    public CardioWorkout(String exerciseType, int difficulty, GregorianCalendar date, int speed, int inclination, int intensity, int effort){
         super(exerciseType, difficulty, date);
         this.speed = speed;
         this.inclination = inclination;
@@ -61,5 +65,15 @@ public class CardioWorkout extends Workout {
     @Override
     protected Object[] getWorkoutDetails() {
         return new Object[] { speed, inclination, intensity, effort };
+    }
+
+    /**    (non-Javadoc)
+     * CardioWorkout save interface implementation
+     * @see Workout#save()
+     */
+    @Override
+    public void save() {
+        Object[] savedObject = new Object[] { id, exerciseType, difficulty, date, "Cardio", speed, inclination, intensity, effort };
+        SaveDataManager.saveDataReceiveWorkout(savedObject, this.id);
     }
 }
