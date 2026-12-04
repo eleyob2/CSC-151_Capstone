@@ -2,13 +2,11 @@
 followed the course AI Use Policy and is documented in our code. The work submitted is
 our group’s, and only our group’s, work. */
 
-// Author: Rafal Toborek
-// Date 12/1/2026
-
 import java.util.GregorianCalendar;
 
 /**
- * Represents a workout that tracks repetitions, sets, and weight.
+ * A strength workout that tracks repetitions, sets, and lifted weight.
+ * @author Rafal Toborek
  */
 public class StrengthWorkout extends Workout {
     private String id;
@@ -20,68 +18,43 @@ public class StrengthWorkout extends Workout {
     private int weight; 
 
     /**
-     * Creates a strength workout with its exercise and workout details.
-     * @param exerciseType the type of exercise
-     * @param difficulty the difficulty of the workout
-     * @param date the date of the workout
-     * @param reps the number of repetitions performed
-     * @param sets the number of sets performed
-     * @param weight the weight used for the exercise
+     * Creates a strength workout with its exercise measurements.
+     * @param exerciseType exercise name
+     * @param difficulty perceived difficulty from 1 to 5
+     * @param date workout date and time
+     * @param reps number of repetitions
+     * @param sets number of sets
+     * @param weight weight used
      */
-    public StrengthWorkout(String exerciseType, int difficulty, GregorianCalendar date, int reps, int sets, int weight) {
+    public StrengthWorkout(String exerciseType, int difficulty, GregorianCalendar date,
+                          int reps, int sets, int weight) {
         super(exerciseType, difficulty, date);
         this.reps = reps;
         this.sets = sets;
         this.weight = weight;
     }
 
+    /** @return repetition count */
+    public int getReps() { return reps; }
+    /** @param reps new repetition count */
+    public void setReps(int reps) { this.reps = reps; }
+    /** @return set count */
+    public int getSets() { return sets; }
+    /** @param sets new set count */
+    public void setSets(int sets) { this.sets = sets; }
+    /** @return weight used */
+    public int getWeight() { return weight; }
+    /** @param weight new weight value */
+    public void setWeight(int weight) { this.weight = weight; }
 
-    /**
-     * returns the number of reps
-     * @return reps
-     */
-    public int getReps() {
-        return reps;
-    }
-    
-    /**
-     * sets the number of reps
-     * @param reps the number of reps to set
-     */
-    public void setReps(int reps) {
-        this.reps = reps;
-    }
+    /** @return strength type label saved with this workout */
+    @Override
+    protected String getWorkoutType() { return "Strength"; }
 
-    /**
-     * returns the number of sets
-     * @return sets
-     */
-    public int getSets() {
-        return sets;
-    }
-
-    /**
-     * sets the number of sets
-     * @param sets the number of sets to set
-     */
-    public void setSets(int sets) {
-        this.sets = sets;
-    }
-
-    /**
-     * returns the weight
-     * @return weight
-     */
-    public int getWeight() {
-        return weight;
-    }
-
-    /**
-     * sets the weight
-     * @param weight the weight to set
-     */
-    public void setWeight(int weight) {
-        this.weight = weight;
+    /** @return the strength-specific values to save */
+    @Override
+    protected Object[] getWorkoutDetails() {
+        return new Object[] { reps, sets, weight };
     }
 
     /**    (non-Javadoc)

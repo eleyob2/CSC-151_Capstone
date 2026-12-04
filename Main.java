@@ -3,8 +3,8 @@ followed the course AI Use Policy and is documented in our code. The work submit
 our group’s, and only our group’s, work. */
 
 import java.util.Scanner;
-import java.io.File;
 import java.awt.Desktop;
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -12,6 +12,12 @@ import java.time.format.DateTimeParseException;
 import java.util.GregorianCalendar;
 import java.util.InputMismatchException;
 
+/**
+ * Application entry point and legacy console helpers for the workout tracker.
+ * The desktop application starts through {@link GUI}; the existing user and utility
+ * methods remain available to other parts of the project.
+ * @author AI
+ */
 public class Main {
     private static Scanner input = new Scanner(System.in);
     public static void main(String[] args) {
@@ -82,9 +88,15 @@ public class Main {
         }
         
 
+    /** Launches the workout tracker GUI. */
+    public static void main(String[] args) {
+        GUI.main(args);
     }
 
     /**
+     * Prompts for new user details, saves them, and returns the created profile.
+     * @return the saved user profile
+     */
      * This method creates a new user object with the user specified parameters, saves it, and returns it.
      * @return User newUser.
      * @author Jose Lopez, Sami Achnine
@@ -92,20 +104,22 @@ public class Main {
      */
     public static User newUser(){
         System.out.println("Please fill in the following sections.\nName: ");
-        String uname = input.next();
-        
+        String name = input.next();
         System.out.println("Weight: ");
-        double uweight = input.nextDouble();
-        
+        double weight = input.nextDouble();
         System.out.println("Height (In cm): ");
-        double uheight = input.nextDouble();
-        
-        User newUser = new User(uname, uweight, uheight);
+        double height = input.nextDouble();
+
+        User newUser = new User(name, weight, height);
         newUser.save();
         return newUser;
     }
 
     /**
+     * Loads the saved user profile.
+     * @return the restored profile
+     * @throws IllegalStateException when user save data is missing or invalid
+     */
      * This method gets the user from the userData.wrkt file and returns a new user with the info from there.
      * @return new User object
      * @author Jose Lopez
@@ -113,12 +127,16 @@ public class Main {
      */
     public static User getUser(){
         Object[] saveData = SaveDataManager.readSaveData("userData.wrkt");
-        String uname = saveData[0].toString();
-        double uheight = (double)saveData[1];
-        double uweight = (double)saveData[2];
-        return new User(uname, uweight, uheight);
+        if (saveData.length < 3) {
+            throw new IllegalStateException("User save data is missing or invalid.");
+        }
+        String name = saveData[0].toString();
+        double weight = Double.parseDouble(saveData[1].toString());
+        double height = Double.parseDouble(saveData[2].toString());
+        return new User(name, weight, height);
     }
 
+    /** Opens the project's bundled image with the system's default image viewer. */
     /**
      * Opens the bass pro shop pyramid image in your default image viewer (stored at OIP.webp)
      * @throws IOException
@@ -126,9 +144,7 @@ public class Main {
      */
     public static void BassProImage() throws IOException {
         File imageFile = new File("OIP.webp");
-        Desktop desktop = Desktop.getDesktop();
-
-        desktop.open(imageFile);
+        Desktop.getDesktop().open(imageFile);
     }
   
     /**
@@ -211,6 +227,7 @@ public class Main {
             return;
         }
 
+   
         System.out.println("Please select a workout.");
         for (int i = 0; i < matches.length; i++) {
             System.out.println((i + 1) + ") " + matches[i].getName());
@@ -277,6 +294,7 @@ public class Main {
         System.exit(0);
     }
 
+    /** Deletes the legacy workout index file if it exists. */
     /**
      * This method deletes all saved user data.
      * @author Elnatan Teaghes

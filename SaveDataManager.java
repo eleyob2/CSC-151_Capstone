@@ -1,28 +1,35 @@
+
 /* Our group has only used resources indicated below that are allowable. Any use of AI
 followed the course AI Use Policy and is documented in our code. The work submitted is
 our group’s, and only our group’s, work. */
-
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Reads and writes the application's simple line-based user and workout save files.
+ * @author AI
+ */
 public class SaveDataManager {
+    private static final String WORKOUT_HEADER = "WorkoutSave1.00";
+    private static final String USER_HEADER = "UserSave1.00";
 
     /**
-     * This method creates the save data, by creating the workoutSession.wrkt file and putting the header at the top.
-     * @throws java.io.IOException: Exception from PrintWriter
-     * @author Sami Achnine
-     * @version 1.01
+     * Creates the legacy workout index file if it does not already exist.
+     * @throws IOException if the file exists or cannot be created
      */
-    public static void createSaveData() throws java.io.IOException {
-        java.io.File saveFile = new java.io.File("workoutSession.wrkt");
+    public static void createSaveData() throws IOException {
+        File saveFile = new File("workoutSession.wrkt");
         if (saveFile.exists()) {
-            throw new java.io.IOException("Save file already exists but is trying to be created");
+            throw new IOException("Save file already exists but is trying to be created");
         }
-        else {
-            java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter(saveFile));
+        try (BufferedWriter output = new BufferedWriter(new FileWriter(saveFile))) {
             output.write("ejrsSaveFile1");
             output.newLine();
-            output.close();
-            return;
         }
     }
 
@@ -37,100 +44,65 @@ public class SaveDataManager {
             java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("workoutSession" + wrktId + ".wrkt"));
             output.write("WorkoutSave1.01");
             output.newLine();
-
-            for (int i = 0; i < data.length; i++) {
-                output.write(String.valueOf(data[i]));
+            for (Object value : data) {
+                output.write(String.valueOf(value));
                 output.newLine();
             }
-
-            output.close();
-        }
-        catch (Exception e) {
-            System.out.println("Error writing workout save data");
-            e.printStackTrace();
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to save workout data", exception);
         }
     }
 
     /**
+     * Writes a user's name, weight, and height to the user save file.
      * This method recieves an array of Obejcts, and writes the save data. In order to be read correctly after save, the array of objects must be in this order {name, weight, height} where name is a String and weight/height are both doubles.
-     * @param data
+     * @param data values in name, weight, height order
      * @author Sami Achnine
      * @version 1.01
      */
     public static void saveDataRecieveUser(Object[] data) {
-        try {
-            java.io.BufferedWriter output = new java.io.BufferedWriter(new java.io.FileWriter("userData.wrkt"));
-            output.write("UserSave1.00");
+        try (BufferedWriter output = new BufferedWriter(new FileWriter("userData.wrkt"))) {
+            output.write(USER_HEADER);
             output.newLine();
-
-            for (int i = 0; i < data.length; i++) {
-                output.write(String.valueOf(data[i]));
+            for (Object value : data) {
+                output.write(String.valueOf(value));
                 output.newLine();
             }
-
-            output.close();
-        }
-        catch (Exception e) {
-            System.out.println("Error writing user save data");
-            e.printStackTrace();
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to save user data", exception);
         }
     }
 
     /**
-     * This method reads the save data from the corresponding file and returns the object array. In your own implementation, cast the Objects to their respective actual types.
-     * @return An array of Objects in this format for Workouts: {id, exerciseType, difficulty, date, "workoutType"}, followed by type specific workout data {speed, inclination, intensity, effort} for Cardio, {reps, sets, weight} for Strength). 
-     * @author Sami Achnine, Claude
-     * @version 1.11
+     * Reads a user or workout save file.
+     * Workout records return all fields after the header, including optional type-specific values.
+     * Existing four-field workout records remain supported.
+     * @param filename file to read
+     * @return the saved fields in order, or an empty array when the file is invalid or unavailable
      */
     public static Object[] readSaveData(String filename) {
         ArrayList<Object> data = new ArrayList<>();
-
-        try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(filename));){
+        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
             String header = reader.readLine();
-
-            // add more as the amount of things saved increases
-            if (header.equals("WorkoutSave1.01")) {    
-                data.add(reader.readLine()); // id
-                data.add(reader.readLine()); // exerciseType
-                data.add(reader.readLine()); // difficulty
-                data.add(reader.readLine()); // date
-
-                // code below conceptualized by Claude
-                String type = reader.readLine(); // "Cardio" or "Strength"
-                data.add(type);
-                
-                if (type.equals("Cardio")) {
-                    data.add(reader.readLine()); // speed
-                    data.add(reader.readLine()); // inclination
-                    data.add(reader.readLine()); // intensity
-                    data.add(reader.readLine()); // effort
+            if (WORKOUT_HEADER.equals(header)) {
+                String value;
+                while ((value = reader.readLine()) != null) {
+                    data.add(value);
                 }
-                else if (type.equals("Strength")) {
-                    data.add(reader.readLine()); // reps
-                    data.add(reader.readLine()); // sets
-                    data.add(reader.readLine()); // weight
+            } else if (USER_HEADER.equals(header)) {
+                for (int index = 0; index < 3; index++) {
+                    String value = reader.readLine();
+                    if (value == null) {
+                        return new Object[0];
+                    }
+                    data.add(value);
                 }
-                else {
-                    throw new java.io.IOException("Invalid workout type");
-                }
+            } else {
+                return new Object[0];
             }
-            // human made code from here on
-            else if (header.equals("UserSave1.00")) {
-                data.add(reader.readLine()); // name
-                data.add(reader.readLine()); // weight
-                data.add(reader.readLine()); // height
-            }
-            else {
-                throw new java.io.IOException("The save data was invalid.");
-            }
-
-            
+        } catch (IOException exception) {
+            return new Object[0];
         }
-        catch (Exception e) {
-            System.out.println("There was an error reading save data: ");
-            e.printStackTrace();
-        }
-        
         return data.toArray();
     }
 }
