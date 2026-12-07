@@ -114,7 +114,7 @@ public class GUI implements ActionListener {
 
         JPanel footer = new JPanel(new BorderLayout());
         footer.setOpaque(false);
-        JLabel aiCredit = new JLabel("Made by AI");
+        JLabel aiCredit = new JLabel("GUI made by AI");
         aiCredit.setFont(new Font("SansSerif", Font.PLAIN, 11));
         aiCredit.setForeground(MUTED);
         footer.add(aiCredit, BorderLayout.WEST);
