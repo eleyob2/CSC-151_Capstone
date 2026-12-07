@@ -8,7 +8,7 @@ import java.security.SecureRandom;
 
 /**
  * Common information and persistence behavior for a logged workout.
- * @author AI
+ * @author Sami Achnine, Elnatan Teaghes, AI
  */
 public abstract class Workout implements Saveable {
     private String id;

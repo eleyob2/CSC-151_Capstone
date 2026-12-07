@@ -9,7 +9,7 @@ import java.util.GregorianCalendar;
 
 /**
  * A cardio workout that records speed, incline, intensity, and effort.
- * @author AI
+ * @author Jose Lopez, AI
  */
 public class CardioWorkout extends Workout {
     private int speed;

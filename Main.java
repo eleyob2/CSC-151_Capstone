@@ -15,7 +15,7 @@ import java.util.Scanner;
 /**
  * Application entry point and legacy console helpers for the workout tracker.
  * The desktop application starts through {@link GUI}.
- * @author AI
+ * @author All Group Members, AI
  */
 public class Main {
     private static final Scanner input = new Scanner(System.in);
