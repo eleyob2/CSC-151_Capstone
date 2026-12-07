@@ -12,7 +12,7 @@ import java.util.ArrayList;
 
 /**
  * Reads and writes the application's simple line-based user and workout save files.
- * @author AI
+ * @author Sami Achnine, AI
  */
 public class SaveDataManager {
     private static final String WORKOUT_HEADER = "WorkoutSave1.00";
