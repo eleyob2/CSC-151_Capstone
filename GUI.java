@@ -5,14 +5,14 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.List;
+import java.text.SimpleDateFormat;
 
 /**
- * Swing interface for managing a user profile and logging strength and cardio workouts.
+ * Swing interface for managing a user profile and logging strength, cardio, and other workouts.
  * Workout data is saved through the project's {@link Saveable} and {@link SaveDataManager} APIs.
- *
- * <p>Made by AI.</p>
  * @author Elnatan Teaghes, AI - Created with the help of ChatGPT
  */
 public class GUI implements ActionListener {
@@ -47,8 +47,15 @@ public class GUI implements ActionListener {
         JButton profileButton = new JButton("Edit profile");
         styleSecondaryButton(profileButton);
         profileButton.addActionListener(event -> editProfile());
+        JButton sessionButton = new JButton("Log out");
+        styleSecondaryButton(sessionButton);
+        sessionButton.addActionListener(event -> logOut());
+        JPanel profileActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        profileActions.setOpaque(false);
+        profileActions.add(profileButton);
+        profileActions.add(sessionButton);
         header.add(brand, BorderLayout.WEST);
-        header.add(profileButton, BorderLayout.EAST);
+        header.add(profileActions, BorderLayout.EAST);
 
         JPanel content = new JPanel();
         content.setOpaque(false);
@@ -61,7 +68,7 @@ public class GUI implements ActionListener {
         greetingLabel = new JLabel("Make today count.");
         greetingLabel.setFont(new Font("SansSerif", Font.BOLD, 32));
         greetingLabel.setForeground(INK);
-        JLabel subtitle = new JLabel("Log strength and cardio sessions, then review your saved activity.");
+        JLabel subtitle = new JLabel("Log workout sessions, then review your saved activity.");
         subtitle.setFont(new Font("SansSerif", Font.PLAIN, 14));
         subtitle.setForeground(MUTED);
 
@@ -110,6 +117,7 @@ public class GUI implements ActionListener {
         logButton.setOpaque(true);
         logButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         logButton.setBorder(new EmptyBorder(11, 18, 11, 18));
+        logButton.setEnabled(false);
         logButton.addActionListener(this);
 
         JPanel footer = new JPanel(new BorderLayout());
@@ -143,7 +151,7 @@ public class GUI implements ActionListener {
     /** Prompts for workout type and opens its matching entry form. */
     @Override
     public void actionPerformed(ActionEvent event) {
-        Object[] choices = {"Strength", "Cardio", "Cancel"};
+        Object[] choices = {"Strength", "Cardio", "Flexibility", "Sports", "Cancel"};
         int choice = JOptionPane.showOptionDialog(null, "What kind of workout did you do?",
                 "Log a workout", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
                 null, choices, choices[0]);
@@ -151,6 +159,10 @@ public class GUI implements ActionListener {
             logStrengthWorkout();
         } else if (choice == 1) {
             logCardioWorkout();
+        } else if (choice == 2) {
+            logFlexibilityWorkout();
+        } else if (choice == 3) {
+            logSportsWorkout();
         }
     }
 
@@ -224,6 +236,71 @@ public class GUI implements ActionListener {
         }
     }
 
+    /** Shows and validates the flexibility workout form before saving the workout. */
+    private void logFlexibilityWorkout() {
+        JTextField exercise = new JTextField(16);
+        JTextField duration = new JTextField("0", 6);
+        JTextField stretches = new JTextField("0", 6);
+        JComboBox<Integer> difficulty = new JComboBox<>(new Integer[] {1, 2, 3, 4, 5});
+        JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
+        addFormRow(form, "Exercise", exercise);
+        addFormRow(form, "Difficulty (1-5)", difficulty);
+        addFormRow(form, "Duration (minutes)", duration);
+        addFormRow(form, "Number of stretches", stretches);
+
+        if (JOptionPane.showConfirmDialog(null, form, "Log flexibility workout",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) {
+            return;
+        }
+        try {
+            String name = exercise.getText().trim();
+            int durationValue = parseInteger(duration, "Duration", 1);
+            int stretchCount = parseInteger(stretches, "Number of stretches", 1);
+            if (name.isEmpty()) {
+                throw new IllegalArgumentException("Enter an exercise name.");
+            }
+            FlexibilityWorkout workout = new FlexibilityWorkout(name, (Integer) difficulty.getSelectedItem(),
+                    new GregorianCalendar(), durationValue, stretchCount);
+            saveWorkout(workout);
+        } catch (IllegalArgumentException exception) {
+            showInputError(exception.getMessage());
+        }
+    }
+
+    /** Shows and validates the sports workout form before saving the workout. */
+    private void logSportsWorkout() {
+        JTextField exercise = new JTextField(16);
+        JTextField duration = new JTextField("0", 6);
+        JTextField intensity = new JTextField("0", 6);
+        JTextField distance = new JTextField("0", 6);
+        JComboBox<Integer> difficulty = new JComboBox<>(new Integer[] {1, 2, 3, 4, 5});
+        JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
+        addFormRow(form, "Exercise", exercise);
+        addFormRow(form, "Difficulty (1-5)", difficulty);
+        addFormRow(form, "Duration (minutes)", duration);
+        addFormRow(form, "Intensity (1-10)", intensity);
+        addFormRow(form, "Distance (meters)", distance);
+
+        if (JOptionPane.showConfirmDialog(null, form, "Log sports workout",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) {
+            return;
+        }
+        try {
+            String name = exercise.getText().trim();
+            int durationValue = parseInteger(duration, "Duration", 1);
+            int intensityValue = parseInteger(intensity, "Intensity", 1);
+            int distanceValue = parseInteger(distance, "Distance", 0);
+            if (name.isEmpty()) {
+                throw new IllegalArgumentException("Enter an exercise name.");
+            }
+            SportsWorkout workout = new SportsWorkout(name, (Integer) difficulty.getSelectedItem(),
+                    new GregorianCalendar(), durationValue, intensityValue, distanceValue);
+            saveWorkout(workout);
+        } catch (IllegalArgumentException exception) {
+            showInputError(exception.getMessage());
+        }
+    }
+
     /** Saves a workout and refreshes the history list. */
     private void saveWorkout(Workout workout) {
         try {
@@ -235,7 +312,7 @@ public class GUI implements ActionListener {
         }
     }
 
-    /** Loads a saved user profile or collects a profile on the first launch. */
+    /** Loads the saved profile or opens the create-profile form on first launch. */
     private void loadOrCreateProfile() {
         File userFile = new File("userData.wrkt");
         if (userFile.isFile()) {
@@ -252,6 +329,30 @@ public class GUI implements ActionListener {
                 }
             }
         }
+        updateGreeting();
+        editProfile();
+    }
+
+    /** Clears all saved data, then opens the create-profile form. */
+    private void logOut() {
+        int choice = JOptionPane.showConfirmDialog(null,
+                "This will delete all saved profiles and workout history. Continue?",
+                "Log out and clear data", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choice != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        user = null;
+        updateGreeting();
+        try {
+            SaveDataManager.clearAllSavedData();
+        } catch (IllegalStateException exception) {
+            refreshWorkoutList();
+            JOptionPane.showMessageDialog(null, exception.getMessage(),
+                    "Unable to clear saved data", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        refreshWorkoutList();
         editProfile();
     }
 
@@ -275,8 +376,9 @@ public class GUI implements ActionListener {
             if (profileName.isEmpty() || profileWeight <= 0 || profileHeight <= 0) {
                 throw new IllegalArgumentException("Enter a name and positive weight and height values.");
             }
-            user = new User(profileName, profileWeight, profileHeight);
-            user.save();
+            User updatedUser = new User(profileName, profileWeight, profileHeight);
+            updatedUser.save();
+            user = updatedUser;
             updateGreeting();
         } catch (NumberFormatException exception) {
             showInputError("Weight and height must be numbers.");
@@ -289,7 +391,13 @@ public class GUI implements ActionListener {
 
     /** Updates the greeting to use the active profile name. */
     private void updateGreeting() {
-        greetingLabel.setText("Welcome back, " + user.getName() + ".");
+        if (user == null) {
+            greetingLabel.setText("Create your profile to get started.");
+            logButton.setEnabled(false);
+        } else {
+            greetingLabel.setText("Welcome back, " + user.getName() + ".");
+            logButton.setEnabled(true);
+        }
     }
 
     /** Reads existing workout save files and refreshes the visible workout history. */
@@ -324,14 +432,81 @@ public class GUI implements ActionListener {
         String type = data.length > 4 ? data[4].toString() : "Workout";
         StringBuilder entry = new StringBuilder(type).append(": ").append(data[1])
                 .append("  |  Difficulty ").append(data[2]);
+        if (data.length > 3 && data[3] != null) {
+            entry.append("  |  ").append(formatWorkoutDate(data[3].toString()));
+        }
         if ("Strength".equals(type) && data.length >= 8) {
             entry.append("  |  ").append(data[5]).append(" reps x ").append(data[6])
                     .append(" sets  |  Weight ").append(data[7]);
         } else if ("Cardio".equals(type) && data.length >= 9) {
             entry.append("  |  Speed ").append(data[5]).append("  |  Incline ").append(data[6])
                     .append("  |  Intensity ").append(data[7]).append("  |  Effort ").append(data[8]);
+        } else if ("Flexibility".equals(type)) {
+            int detailsIndex = data.length > 5 && isLegacyFlexibilityDate(data[5].toString()) ? 6 : 5;
+            if (data.length >= detailsIndex + 2) {
+                entry.append("  |  Duration ").append(data[detailsIndex]).append(" min")
+                        .append("  |  Stretches ").append(data[detailsIndex + 1]);
+            }
+        } else if ("Sports".equals(type) && data.length >= 8) {
+            entry.append("  |  Duration ").append(data[5]).append(" min")
+                    .append("  |  Intensity ").append(data[6])
+                    .append("  |  Distance ").append(data[7]).append(" m");
         }
         return entry.toString();
+    }
+
+    private boolean isLegacyFlexibilityDate(String value) {
+        return value.startsWith("java.util.GregorianCalendar[")
+                || value.startsWith("GregorianCalendar[");
+    }
+
+    private String formatWorkoutDate(String value) {
+        int timeIndex = value.indexOf("time=");
+        if (timeIndex >= 0) {
+            int start = timeIndex + "time=".length();
+            int end = value.indexOf(',', start);
+            if (end < 0) {
+                end = value.indexOf(']', start);
+            }
+            if (end > start) {
+                try {
+                    long timestamp = Long.parseLong(value.substring(start, end));
+                    return new SimpleDateFormat("MMM d, yyyy").format(new Date(timestamp));
+                } catch (NumberFormatException exception) {
+                    return formatCalendarFields(value);
+                }
+            }
+        }
+        return value;
+    }
+
+    private String formatCalendarFields(String value) {
+        try {
+            int year = readCalendarField(value, "YEAR");
+            int month = readCalendarField(value, "MONTH");
+            int day = readCalendarField(value, "DAY_OF_MONTH");
+            GregorianCalendar date = new GregorianCalendar(year, month, day);
+            return new SimpleDateFormat("MMM d, yyyy").format(date.getTime());
+        } catch (NumberFormatException exception) {
+            return value;
+        }
+    }
+
+    private int readCalendarField(String value, String fieldName) {
+        String marker = fieldName + "=";
+        int start = value.indexOf(marker);
+        if (start < 0) {
+            throw new NumberFormatException("Missing calendar field: " + fieldName);
+        }
+        start += marker.length();
+        int end = value.indexOf(',', start);
+        if (end < 0) {
+            end = value.indexOf(']', start);
+        }
+        if (end < 0) {
+            throw new NumberFormatException("Invalid calendar field: " + fieldName);
+        }
+        return Integer.parseInt(value.substring(start, end));
     }
 
     /** Adds a labeled input component to a form. */

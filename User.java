@@ -76,6 +76,6 @@ public class User implements Saveable {
     @Override 
     public void save() {
         Object[] savedObject = new Object[] { this.name, this.weight, this.height };
-        SaveDataManager.saveDataRecieveUser(savedObject); // <- TODO: Modify SaveDataManager to handle Users as well as Workouts.
+        SaveDataManager.saveDataRecieveUser(savedObject);
     }
 }
