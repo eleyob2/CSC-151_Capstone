@@ -1,4 +1,3 @@
-
 /* Our group has only used resources indicated below that are allowable. Any use of AI
 followed the course AI Use Policy and is documented in our code. The work submitted is
 our group’s, and only our group’s, work. */
@@ -70,6 +69,31 @@ public class SaveDataManager {
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to save user data", exception);
         }
+    }
+
+    /** Deletes all saved profiles and workout records. */
+    public static void clearAllSavedData() {
+        File[] saveFiles = new File(".").listFiles(file -> {
+            if (!file.isFile()) {
+                return false;
+            }
+            String filename = file.getName();
+            return isProfileFile(filename) || filename.equals("workoutSession.wrkt")
+                    || filename.matches("workoutSession[A-Za-z0-9_-]{15}\\.wrkt");
+        });
+        if (saveFiles == null) {
+            throw new IllegalStateException("Unable to find saved data files.");
+        }
+        for (File saveFile : saveFiles) {
+            if (!saveFile.delete()) {
+                throw new IllegalStateException("Unable to delete saved data file: " + saveFile.getName());
+            }
+        }
+    }
+
+    private static boolean isProfileFile(String filename) {
+        return filename.equals("userData.wrkt")
+                || filename.matches("userProfile-[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\\.wrkt");
     }
 
     /**

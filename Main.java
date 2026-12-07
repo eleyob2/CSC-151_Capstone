@@ -64,11 +64,11 @@ public class Main {
     /** Collects and saves a workout through the legacy console interface. */
     public static void logWorkoutFlow() {
         int workoutType = 0;
-        while (workoutType != 1 && workoutType != 2) {
+        while (workoutType != 1 && workoutType != 2 && workoutType != 3 && workoutType != 4) {
             try {
-                System.out.println("What type of workout did you do?\nPress 1 for Cardio\nPress 2 for Strength");
+                System.out.println("What type of workout did you do?\nPress 1 for Cardio\nPress 2 for Strength\nPress 3 for Flexibility\nPress 4 for Sports");
                 workoutType = input.nextInt();
-                if (workoutType != 1 && workoutType != 2) {
+                if (workoutType != 1 && workoutType != 2 && workoutType != 3 && workoutType != 4) {
                     System.out.println("Please enter a valid number.");
                 }
             } catch (InputMismatchException exception) {
@@ -80,7 +80,7 @@ public class Main {
         input.nextLine();
         System.out.println("What type of exercise type did you do?");
         String exerciseType = input.nextLine();
-        System.out.println("Rank the difficulty from 1-10?");
+        System.out.println("Rank the difficulty from 1-5?");
         int difficulty = input.nextInt();
         input.nextLine();
         System.out.println("What was the specific date? Ex: Dec 3 2026");
@@ -108,6 +108,22 @@ public class Main {
             int effort = input.nextInt();
             new CardioWorkout(exerciseType, difficulty, workoutDate,
                     speed, inclination, intensity, effort).save();
+        } else if (workoutType == 3) {
+            System.out.println("Please enter the duration of the workout in minutes.");
+            int duration = input.nextInt();
+            System.out.println("Please enter the number of stretches.");
+            int numberOfStretches = input.nextInt();
+            new FlexibilityWorkout(exerciseType, difficulty, workoutDate,
+                    duration, numberOfStretches).save();
+        } else if (workoutType == 4) {
+            System.out.println("Please enter the duration of the workout in minutes.");
+            int duration = input.nextInt();
+            System.out.println("Please enter the intensity of the workout from 1 to 10.");
+            int intensity = input.nextInt();
+            System.out.println("Please enter the distance covered during the workout.");
+            int distance = input.nextInt();
+            new SportsWorkout(exerciseType, difficulty, workoutDate,
+                    duration, intensity, distance).save();
         } else {
             System.out.println("Please enter your reps.");
             int reps = input.nextInt();
